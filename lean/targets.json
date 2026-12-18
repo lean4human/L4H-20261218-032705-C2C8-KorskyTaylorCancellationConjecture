@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-032705-C2C8-KorskyTaylorCancellationConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8c44cdd259e5824cb9973b69d1b5591ee6ddd7d2eb620de765f04a0fe6fda4b0",
+      "source": {
+        "revision": "4458e877be29c32d2da6e3b91a921382c4051e64",
+        "path": "README.md",
+        "sha256": "d7b63a4e49f5c97ac0c8812b8246e078466fd59ef62e44efbc44bca0a09134d5",
+        "authors": [
+          "Samuel Korsky"
+        ],
+        "locator": "Conjecture 5.1 (Taylor-cancellation form), page 8",
+        "prior_credit": "The pinned theorem result in Upstream.lean at revision f756fd7a6fd9869b09ad875b9114a42b6a8d663d is the fixed public prior solution and refutes the full frozen proposition."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer d ≥ 2 and k ≥ 1, there exist positive integers A_i, integers u_i and v_i, and a nonzero real constant λ such that, for infinitely many integers M,\n\nΣ_{i=1}^k A_i ((M + u_i)^d + v_i)^{1/d} = L(M) + λ M^{−(dk−1)} + O_{d,k}(M^{−dk}),\n\nwhere L(M) is an integer-valued linear polynomial in M.",
+          "title": "Korsky Taylor-cancellation conjecture",
+          "value": "This publication formalizes the Taylor-cancellation conjecture exactly as stated, while recording the pinned theorem that refutes its universal claim."
+        },
+        "zh": {
+          "statement": "对每个整数 d ≥ 2 和 k ≥ 1，存在正整数 A_i、整数 u_i 和 v_i，以及一个非零实常数 λ，使得对无穷多个整数 M，有\n\nΣ_{i=1}^k A_i ((M + u_i)^d + v_i)^{1/d} = L(M) + λ M^{−(dk−1)} + O_{d,k}(M^{−dk})，\n\n其中 L(M) 是关于 M 的取整数值线性多项式。",
+          "title": "Korsky 的 Taylor 消去猜想",
+          "value": "本出版物按原文准确形式化 Taylor 消去猜想，并记录否定其全称命题的固定定理。"
+        }
+      }
+    }
+  }
 }
