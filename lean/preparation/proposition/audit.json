@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree two and length one remain included. The case of degree three and length three passes both guards and can be used to refute the universal claim.",
+      "clause": "universal-parameters",
+      "conclusion": "For each guarded pair the consequent requests the full fixed-witness display on infinitely many integers.",
+      "definitions": "Every integer at least two or at least one respectively has a unique natural representative, so the natural binders preserve the guarded integer domains.",
+      "dependencies": "The upper-level quantifiers use natural-number order. The pinned proof instantiates both universals with three and discharges both numeric guards.",
+      "hypotheses": "The guards are exactly degree at least two and length at least one. There is no extra parity or size constraint on either parameter.",
+      "nonvacuity": "The two guards are simultaneously satisfiable. Degree two and length one even admit the explicit square-root example in the review scope.",
+      "quantifiers": "Both degree and length are universally quantified before any choice of witnesses. Each admissible pair must satisfy the full existential statement.",
+      "scope_and_credit": "This clause preserves the universality of Korsky's Conjecture 5.1. The three-cube choice belongs to the separately credited refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident shifts, negative shifts and negative or zero perturbations are allowed. The sign of the nonzero leading coefficient is unrestricted.",
+      "clause": "fixed-witnesses",
+      "conclusion": "The same families, polynomial and coefficient appear at every admissible M. Each shift is added before exponentiating and each perturbation afterward.",
+      "definitions": "Functions on Fin k encode k indexed values of each family. Strict positivity applies to the integer weights. Shifts and perturbations are arbitrary integers.",
+      "dependencies": "The recurrence in Upstream.lean uses the monic product over shifts with multiplicities, so it needs no distinctness assumption. Its sum-of-squares argument uses strict weight positivity.",
+      "hypotheses": "Every weight is positive and the real leading coefficient is nonzero. There is no positivity restriction on either shift or perturbation.",
+      "nonvacuity": "The witness domains have elements at every admissible length. Strict positivity prevents a purported three-term instance from discarding terms by zero weights.",
+      "quantifiers": "The weight, shift and perturbation families and the real leading coefficient are chosen after degree and length and before the infinitely many arguments.",
+      "scope_and_credit": "Korsky's display quantifies over integer weights, shifts and perturbations. The cubic refutation proves impossibility even after these parameters are cast to reals and the affine coefficients are allowed to be real.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every bounded integer interval is finite. An infinite set bounded above must extend arbitrarily far below. An unbounded-above set supplies arbitrarily large positive arguments.",
+      "clause": "infinite-integer-set",
+      "conclusion": "Infinitely many distinct M satisfy the estimate simultaneously with real-root admissibility under the same fixed data.",
+      "definitions": "The set comprehension contains exactly the nonzero signed integers admitting the specified roots and error estimate. An infinite subset of it suffices, and the whole set can itself be the witness.",
+      "dependencies": "The upstream result branches on boundedness above. It uses large positive integers directly or reflects an unbounded negative tail by negating the argument and the cubic roots.",
+      "hypotheses": "The only explicit restriction on M beyond the root equations and bound is nonzero, as required by the inverse powers. There is no positive-tail assumption in the target.",
+      "nonvacuity": "Arbitrarily large absolute values are necessary, so the estimate cannot be established by repeating a single successful argument or by finitely many small values.",
+      "quantifiers": "Infinitude is required after all global witnesses, including the error constant, are fixed. The root tuple is existential inside the predicate on M.",
+      "scope_and_credit": "The original sentence says infinitely many integers. The formal conclusion and the credited refutation both cover this signed domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero radicand yields zero on either branch. Negative radicands yield negative odd roots and are outside the domain of real even roots.",
+      "clause": "real-root-branches",
+      "conclusion": "The equation and side conditions determine the intended radical, so the existential root tuple cannot select different branches to improve the estimate.",
+      "definitions": "The radicand is the degree-th power of the shifted argument plus the fixed perturbation. Odd powers are bijective on the reals, and even powers are injective on the nonnegative reals.",
+      "dependencies": "The target uses integer powers on real values. Upstream.lean proves signed cube-root uniqueness and uses the positive-base power only after the argument reaches a suitable positive tail.",
+      "hypotheses": "Even degree requires a nonnegative radicand and root. The odd branch has no nonnegativity restriction, as any real radicand has a real odd root.",
+      "nonvacuity": "For fixed integer shifts and perturbations, all radicands are positive at sufficiently large positive M. The real-root condition leaves this tail available for the approximation test.",
+      "quantifiers": "For each qualifying M there is one real value per index. Every value meets the same degree-dependent power equation and the even-degree side conditions.",
+      "scope_and_credit": "The branch convention interprets the real radicals in Korsky's display across its signed integer domain. It also matches the convention stated in the upstream claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural subtraction preserves the intended exponent because dk is at least two. Negative M preserves the sign dictated by the leading exponent and uses magnitude in the remainder bound.",
+      "clause": "fixed-shift-display",
+      "conclusion": "The remainder has order dk and the leading correction has order dk minus one. The inequality therefore enforces all cancellations preceding the displayed first correction.",
+      "definitions": "The finite sum of the weighted roots is the left side. The absolute difference from the affine term plus the signed inverse power expresses equality with a bounded remainder.",
+      "dependencies": "The local upstream claim has the same body as the target, and result has type Not claim. The proof establishes the cubic Taylor bound, identifies the affine coefficients and compares inverse orders two through five. The first three weighted shift moments vanish, so the shift polynomial forces the fourth moment to vanish. The coefficient at inverse order five then equals minus one ninth times the positive-weighted sum of squared perturbations.",
+      "hypotheses": "The root predicate ensures each real summand exists. Fixed data, positive weights and a nonzero leading coefficient retain the exact family in the source.",
+      "nonvacuity": "For three cubes the correction has inverse order eight and the bound inverse order nine. After the lower Taylor terms force an affine sum, these orders give a contradiction on an unbounded tail.",
+      "quantifiers": "The full error inequality is applied at each qualifying M, under the same k weights, shifts, perturbations, polynomial, leading coefficient and error constant.",
+      "scope_and_credit": "This is the whole fixed-shift equation on page 8. The paper discusses an unrestricted radicand estimate immediately afterward. The source anchor and the pinned proof both refer to the fixed-shift equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The affine form admits a zero slope syntactically. On an unbounded one-sign tail, the root magnitudes divided by the magnitude of M tend to one. Positivity of the weights then forces a nonzero slope under the bound.",
+      "clause": "integer-valued-polynomial",
+      "conclusion": "The term represented is one common L(M) throughout the approximation, with the same integer-valued property as in the original statement.",
+      "definitions": "For an integer-valued affine polynomial, its value at zero is the integer intercept and its value at one minus that intercept is the integer slope. The converse follows by integer arithmetic.",
+      "dependencies": "Upstream coefficient comparison identifies the two affine coefficients. In the reflected cubic tail, the slope is preserved and the intercept changes sign.",
+      "hypotheses": "The coefficients are allowed all integer values. They are used in real arithmetic so the polynomial can be compared directly with the real root sum.",
+      "nonvacuity": "The polynomial term can genuinely match the main growth. For the single square root of M squared plus one on the positive tail, it is the identity polynomial.",
+      "quantifiers": "Both integer coefficients are fixed after the degree and length and before the assertion about infinitely many M. The intercept is independent of the argument.",
+      "scope_and_credit": "The integer-valued polynomial proviso is part of Korsky's source assertion and is included explicitly even though the cubic impossibility allows arbitrary real affine coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The signed power keeps the parity effect when M is negative. In the cubic instance the exponent eight is even, and negating the entire expansion under reflection changes the sign of the coefficient.",
+      "clause": "nonzero-leading-correction",
+      "conclusion": "Multiplying the difference from the polynomial by signed M raised to the leading order gives the prescribed nonzero coefficient plus an error bounded by C divided by the magnitude of M.",
+      "definitions": "The source inverse power is the reciprocal of signed M raised to the natural exponent dk minus one. The target uses the signed real cast of M before taking its inverse.",
+      "dependencies": "The upstream proof preserves nonzeroness under reflection and derives a bound on the magnitude of the coefficient times arbitrarily large positive arguments after the sum becomes affine.",
+      "hypotheses": "Degree at least two and length at least one ensure a positive exponent. The nonzero M condition makes the leading power a genuine reciprocal.",
+      "nonvacuity": "An exactly affine sum cannot hide this fixed leading term within the remainder, because the ratio between their allowed orders grows like the magnitude of M.",
+      "quantifiers": "The real coefficient is existential and fixed for all M in the infinite set. Its nonzero requirement occurs before the set predicate.",
+      "scope_and_credit": "The explicit nonzero coefficient and its exponent come from the source display. They distinguish the claimed cancellation from a merely upper-bounded distance to an integer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant of zero expresses an exact equality with the affine-plus-correction expression. Negative M does not change the sign of the bound or make its right side negative.",
+      "clause": "uniform-remainder",
+      "conclusion": "A uniform bound one inverse power smaller than the explicit correction gives exactly the remainder size shown in the display.",
+      "definitions": "Big-O here is a bound on the absolute remainder by a constant times the inverse absolute magnitude to order dk. The absolute value is necessary for expressing magnitude on both integer tails.",
+      "dependencies": "The upstream reflection uses the same C. Its eventual-affine contradiction divides the error by the positive inverse-eighth power and uses unbounded positive arguments to defeat the remaining inverse factor.",
+      "hypotheses": "The constant is nonnegative and M is nonzero. If the asymptotic starts above a finite magnitude threshold, one may discard that finite interval and retain infinitely many witnesses.",
+      "nonvacuity": "The fixed constant prevents the error bound from being adjusted per argument, and infinity ensures it constrains arbitrarily large magnitudes.",
+      "quantifiers": "A single real C is fixed before the infinite set and works across it. For fixed degree and length one may choose all witnesses together, so this is the dependence allowed by the source big-O.",
+      "scope_and_credit": "The big-O term in the original display is represented in full. The cubic expansion used to refute it is an internally established estimate in the pinned prior solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "967aa8154518ace0f31c724920315dde2888432f1b10229d7c52820540dbcb4d",
+  "repository": "lean4human/L4H-20261218-032705-C2C8-KorskyTaylorCancellationConjecture",
+  "reviewer_operation": "site-review-Yt8HtSXkdvqyq0cnviU6MtotSUPi7S4FD_pSRVrIfMY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight anchors cover every part of the original fixed-shift assertion on page 8. The outer universal degree and length and the fixed positive weights, integer shifts and perturbations, and nonzero real coefficient are accounted for before the infinite integer set. The root clause checks the domain and signed real interpretation of each radical. The full display anchor spans all terms and the remaining anchors check the common integer-valued polynomial, the signed leading inverse power and the uniform next-order error separately. The following paper text presents a radicand-bound estimate in a different formulation. The supplied refutation settles the anchored display. At three cubes it handles an unbounded positive tail directly and an unbounded negative tail by reflection. Coefficient comparison through inverse order five forces the first three weighted shift moments to vanish. The product polynomial of the three shifts then kills the next moment, leaving a negative multiple of a weighted sum of squares. All perturbations consequently vanish. The root sum is eventually affine with the identified slope and intercept, contradicting the nonzero inverse-eighth coefficient under an inverse-ninth error bound.",
+  "source_digest": "d7b63a4e49f5c97ac0c8812b8246e078466fd59ef62e44efbc44bca0a09134d5",
+  "target_id": "proposition"
+}

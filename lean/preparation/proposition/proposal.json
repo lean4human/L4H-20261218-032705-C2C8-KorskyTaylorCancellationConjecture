@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer d ≥ 2 and k ≥ 1",
+      "id": "universal-parameters",
+      "lean_fragment": "∀ d k : ℕ, 2 ≤ d → 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist positive integers A_i, integers u_i and v_i, and a nonzero real constant λ",
+      "id": "fixed-witnesses",
+      "lean_fragment": "∃ A u v : Fin k → ℤ, (∀ i, 0 < A i) ∧\n      ∃ (a b : ℤ) (lam C : ℝ), lam ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for infinitely many integers M",
+      "id": "infinite-integer-set",
+      "lean_fragment": "Set.Infinite {M : ℤ | M ≠ 0 ∧ ∃ y : Fin k → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "((M + u_i)^d + v_i)^{1/d}",
+      "id": "real-root-branches",
+      "lean_fragment": "(∀ i, y i ^ d = ((M : ℝ) + u i) ^ d + v i ∧\n            (Even d → 0 ≤ ((M : ℝ) + u i) ^ d + v i ∧ 0 ≤ y i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Σ_{i=1}^k A_i ((M + u_i)^d + v_i)^{1/d} = L(M) + λ M^{−(dk−1)} + O_{d,k}(M^{−dk}),",
+      "id": "fixed-shift-display",
+      "lean_fragment": "|(∑ i, (A i : ℝ) * y i) -\n            ((a : ℝ) * M + b + lam * ((M : ℝ)⁻¹) ^ (d * k - 1))| ≤\n            C * (|(M : ℝ)|⁻¹) ^ (d * k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where L(M) is an integer-valued linear polynomial in M.",
+      "id": "integer-valued-polynomial",
+      "lean_fragment": "((a : ℝ) * M + b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "λ M^{−(dk−1)}",
+      "id": "nonzero-leading-correction",
+      "lean_fragment": "lam * ((M : ℝ)⁻¹) ^ (d * k - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "O_{d,k}(M^{−dk})",
+      "id": "uniform-remainder",
+      "lean_fragment": "C * (|(M : ℝ)|⁻¹) ^ (d * k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4458e877be29c32d2da6e3b91a921382c4051e64",
+  "reading": {
+    "en": {
+      "contribution": "The refutation uses three cube roots. The required cancellation forces every perturbation to vanish. The sum then agrees with a linear polynomial along the relevant tail, so it cannot have the required nonzero correction.",
+      "credit": "Samuel Korsky proposed the Taylor cancellation conjecture in Inhomogeneous Approximation by Sums of Roots. The pinned Korsky formalization supplies the prior refutation.",
+      "motivation": "Fixed shifts give a way to study how closely a positively weighted sum of roots can approach an integer. The proposed construction would cancel the earlier Taylor terms and leave a smaller nonzero error.",
+      "statement": "For every integer d ≥ 2 and k ≥ 1, there exist positive integers A_i, integers u_i and v_i, and a nonzero real constant λ such that, for infinitely many integers M,\n\nΣ_{i=1}^k A_i ((M + u_i)^d + v_i)^{1/d} = L(M) + λ M^{−(dk−1)} + O_{d,k}(M^{−dk}),\n\nwhere L(M) is an integer-valued linear polynomial in M.",
+      "title": "Korsky Taylor-cancellation conjecture"
+    },
+    "zh": {
+      "contribution": "否证使用三个立方根。猜想要求的消去条件迫使每个扰动量都为零。此时根式之和在相应的无界方向上最终等于一次多项式，因而无法产生所要求的非零修正项。",
+      "credit": "塞缪尔·科尔斯基在《根式和的非齐次逼近》中提出了这一泰勒消去猜想。先前的形式化否证见固定版本的 Korsky 实现。",
+      "motivation": "固定平移量后，可以研究带正权重的根式之和能有多接近整数。猜想中的构造要求泰勒展开中较早出现的项相消，留下更小的非零误差。",
+      "statement": "对每个整数 d ≥ 2 和 k ≥ 1，存在正整数 A_i、整数 u_i 和 v_i，以及一个非零实常数 λ，使得对无穷多个整数 M，有\n\nΣ_{i=1}^k A_i ((M + u_i)^d + v_i)^{1/d} = L(M) + λ M^{−(dk−1)} + O_{d,k}(M^{−dk})，\n\n其中 L(M) 是关于 M 的取整数值线性多项式。",
+      "title": "Korsky 的 Taylor 消去猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-032705-C2C8-KorskyTaylorCancellationConjecture",
+  "review_scope": {
+    "boundary_cases": "The minimum degrees and lengths are included, as are repeated shifts, zero perturbations and zero radicands. Even roots require nonnegative radicands and use the principal root. Odd roots use the signed real branch. Excluding M equal to zero and discarding any bounded interval remove only finitely many integers. Any infinite set is unbounded on at least one side.",
+    "correspondence": {
+      "conclusion": "Infinitely many nonzero integers satisfy the same absolute error bound for the weighted sum, the fixed integer-valued polynomial and the fixed signed leading inverse power. Only the vector of roots is chosen anew at each integer, and the root equations and branch conditions uniquely determine it.",
+      "correspondence": "The complete source display has the same k indexed weights, shifted powers, perturbations, root degree, affine term, leading correction at inverse order dk minus one and one-order-smaller error. The target digest matches the frozen review context, and the proposition body agrees literally with the pinned upstream claim.",
+      "definitions": "The target uses one positive integer weight, one integer shift and one integer perturbation per index. A root is a real solution of the power equation, with the nonnegative radicand and principal root required at even degree. The affine polynomial has integer slope and intercept. The remainder is expressed by a single nonnegative constant multiplying the inverse absolute magnitude raised to the required power.",
+      "hypotheses": "For every integer degree at least two and length at least one, choose the full families of parameters, the polynomial and the nonzero real leading coefficient. The one real remainder constant may depend on the fixed degree, length and chosen witnesses. All of these choices precede the infinite set of allowed integer arguments.",
+      "reviewer": "site-review-Yt8HtSXkdvqyq0cnviU6MtotSUPi7S4FD_pSRVrIfMY",
+      "scope": "The scope is the original fixed-shift display and its governing sentence and polynomial proviso. The paper also discusses the unrestricted radicand-bound estimate after the display, the uniform exponent in Conjecture 1.2 and examples in Proposition 5.2. The formal refutation adjudicates the displayed fixed-shift assertion. The English and Simplified Chinese readings agree on the motivation, Korsky's authorship and the contribution of the pinned refutation.",
+      "source_statement": "Samuel Korsky, Inhomogeneous Approximation by Sums of Roots, arXiv version 2605.27233v1, page 8, Conjecture 5.1. The frozen README transcribes the opening quantified sentence, the entire Taylor-cancellation display and its integer-valued polynomial proviso. The transcription uses plain text subscripts, explicit grouping of the radicand and Unicode minus signs."
+    },
+    "dependencies": "Target.lean imports Mathlib for its standard numbers, finite sums, absolute values, parity and infinite sets. Its definition has no prior-solution assumption. The administrative reference records Upstream.lean theorem result at f756fd7a6fd9869b09ad875b9114a42b6a8d663d. The supplied source declares result as the negation of a claim with the identical proposition body. Its proof derives its cubic expansion internally and covers both signs of M. The proof and the administrative pin were reviewed from the supplied files.",
+    "domains": "The lower guards make natural d and k cover the intended integer ranges. Weights, shifts, perturbations, slope and intercept are integers. The variable M ranges over signed integers. Roots, the nonzero leading coefficient and the error constant are real. Fin k indexes each of the k summands once.",
+    "nonvacuity": "At d equal to two and k equal to one, weight one, zero shift and perturbation one give the square root of M squared plus one. For positive M its difference from M has leading coefficient one half at inverse order one and error bounded by one eighth times the inverse cube. The universal claim also includes the admissible three-cube instance that the upstream theorem refutes.",
+    "preparer": "site-publication-4458e877be29c32d2da6e3b91a921382c4051e64",
+    "reviewer": "site-review-Yt8HtSXkdvqyq0cnviU6MtotSUPi7S4FD_pSRVrIfMY",
+    "source_sha256": "d7b63a4e49f5c97ac0c8812b8246e078466fd59ef62e44efbc44bca0a09134d5",
+    "target_digest": "8c44cdd259e5824cb9973b69d1b5591ee6ddd7d2eb620de765f04a0fe6fda4b0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Samuel Korsky"
+    ],
+    "locator": "Conjecture 5.1 (Taylor-cancellation form), page 8",
+    "path": "README.md",
+    "prior_credit": "The pinned theorem result in Upstream.lean at revision f756fd7a6fd9869b09ad875b9114a42b6a8d663d is the fixed public prior solution and refutes the full frozen proposition.",
+    "revision": "4458e877be29c32d2da6e3b91a921382c4051e64",
+    "sha256": "d7b63a4e49f5c97ac0c8812b8246e078466fd59ef62e44efbc44bca0a09134d5"
+  },
+  "source_digest": "d7b63a4e49f5c97ac0c8812b8246e078466fd59ef62e44efbc44bca0a09134d5",
+  "sources": {
+    "README.md": {
+      "sha256": "d7b63a4e49f5c97ac0c8812b8246e078466fd59ef62e44efbc44bca0a09134d5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ d k : ℕ, 2 ≤ d → 1 ≤ k →\n    ∃ A u v : Fin k → ℤ, (∀ i, 0 < A i) ∧\n      ∃ (a b : ℤ) (lam C : ℝ), lam ≠ 0 ∧ 0 ≤ C ∧\n        Set.Infinite {M : ℤ | M ≠ 0 ∧ ∃ y : Fin k → ℝ,\n          (∀ i, y i ^ d = ((M : ℝ) + u i) ^ d + v i ∧\n            (Even d → 0 ≤ ((M : ℝ) + u i) ^ d + v i ∧ 0 ≤ y i)) ∧\n          |(∑ i, (A i : ℝ) * y i) -\n            ((a : ℝ) * M + b + lam * ((M : ℝ)⁻¹) ^ (d * k - 1))| ≤\n            C * (|(M : ℝ)|⁻¹) ^ (d * k)}\n",
+    "state": "preparing",
+    "target_digest": "8c44cdd259e5824cb9973b69d1b5591ee6ddd7d2eb620de765f04a0fe6fda4b0"
+  },
+  "target_id": "proposition"
+}
