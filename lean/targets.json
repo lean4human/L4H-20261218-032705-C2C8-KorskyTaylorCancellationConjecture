@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8c44cdd259e5824cb9973b69d1b5591ee6ddd7d2eb620de765f04a0fe6fda4b0",
-      "source": {
-        "revision": "4458e877be29c32d2da6e3b91a921382c4051e64",
-        "path": "README.md",
-        "sha256": "d7b63a4e49f5c97ac0c8812b8246e078466fd59ef62e44efbc44bca0a09134d5",
-        "authors": [
-          "Samuel Korsky"
-        ],
-        "locator": "Conjecture 5.1 (Taylor-cancellation form), page 8",
-        "prior_credit": "The pinned theorem result in Upstream.lean at revision f756fd7a6fd9869b09ad875b9114a42b6a8d663d is the fixed public prior solution and refutes the full frozen proposition."
-      },
       "reading": {
         "en": {
           "statement": "For every integer d ≥ 2 and k ≥ 1, there exist positive integers A_i, integers u_i and v_i, and a nonzero real constant λ such that, for infinitely many integers M,\n\nΣ_{i=1}^k A_i ((M + u_i)^d + v_i)^{1/d} = L(M) + λ M^{−(dk−1)} + O_{d,k}(M^{−dk}),\n\nwhere L(M) is an integer-valued linear polynomial in M.",
@@ -35,7 +23,43 @@
           "title": "Korsky 的 Taylor 消去猜想",
           "value": "本出版物按原文准确形式化 Taylor 消去猜想，并记录否定其全称命题的固定定理。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The minimum degrees and lengths are included, as are repeated shifts, zero perturbations and zero radicands. Even roots require nonnegative radicands and use the principal root. Odd roots use the signed real branch. Excluding M equal to zero and discarding any bounded interval remove only finitely many integers. Any infinite set is unbounded on at least one side.",
+        "correspondence": {
+          "conclusion": "Infinitely many nonzero integers satisfy the same absolute error bound for the weighted sum, the fixed integer-valued polynomial and the fixed signed leading inverse power. Only the vector of roots is chosen anew at each integer, and the root equations and branch conditions uniquely determine it.",
+          "correspondence": "The complete source display has the same k indexed weights, shifted powers, perturbations, root degree, affine term, leading correction at inverse order dk minus one and one-order-smaller error. The target digest matches the frozen review context, and the proposition body agrees literally with the pinned upstream claim.",
+          "definitions": "The target uses one positive integer weight, one integer shift and one integer perturbation per index. A root is a real solution of the power equation, with the nonnegative radicand and principal root required at even degree. The affine polynomial has integer slope and intercept. The remainder is expressed by a single nonnegative constant multiplying the inverse absolute magnitude raised to the required power.",
+          "hypotheses": "For every integer degree at least two and length at least one, choose the full families of parameters, the polynomial and the nonzero real leading coefficient. The one real remainder constant may depend on the fixed degree, length and chosen witnesses. All of these choices precede the infinite set of allowed integer arguments.",
+          "reviewer": "site-review-Yt8HtSXkdvqyq0cnviU6MtotSUPi7S4FD_pSRVrIfMY",
+          "scope": "The scope is the original fixed-shift display and its governing sentence and polynomial proviso. The paper also discusses the unrestricted radicand-bound estimate after the display, the uniform exponent in Conjecture 1.2 and examples in Proposition 5.2. The formal refutation adjudicates the displayed fixed-shift assertion. The English and Simplified Chinese readings agree on the motivation, Korsky's authorship and the contribution of the pinned refutation.",
+          "source_statement": "Samuel Korsky, Inhomogeneous Approximation by Sums of Roots, arXiv version 2605.27233v1, page 8, Conjecture 5.1. The frozen README transcribes the opening quantified sentence, the entire Taylor-cancellation display and its integer-valued polynomial proviso. The transcription uses plain text subscripts, explicit grouping of the radicand and Unicode minus signs."
+        },
+        "dependencies": "Target.lean imports Mathlib for its standard numbers, finite sums, absolute values, parity and infinite sets. Its definition has no prior-solution assumption. The administrative reference records Upstream.lean theorem result at f756fd7a6fd9869b09ad875b9114a42b6a8d663d. The supplied source declares result as the negation of a claim with the identical proposition body. Its proof derives its cubic expansion internally and covers both signs of M. The proof and the administrative pin were reviewed from the supplied files.",
+        "domains": "The lower guards make natural d and k cover the intended integer ranges. Weights, shifts, perturbations, slope and intercept are integers. The variable M ranges over signed integers. Roots, the nonzero leading coefficient and the error constant are real. Fin k indexes each of the k summands once.",
+        "evidence": {
+          "audit_sha256": "89c63642087e845149d5d87204d18acec948f92d0be9dfaf89c2d13eac0eb390",
+          "owner_pull_request": 1,
+          "proposal_sha256": "967aa8154518ace0f31c724920315dde2888432f1b10229d7c52820540dbcb4d"
+        },
+        "nonvacuity": "At d equal to two and k equal to one, weight one, zero shift and perturbation one give the square root of M squared plus one. For positive M its difference from M has leading coefficient one half at inverse order one and error bounded by one eighth times the inverse cube. The universal claim also includes the admissible three-cube instance that the upstream theorem refutes.",
+        "preparer": "site-publication-4458e877be29c32d2da6e3b91a921382c4051e64",
+        "reviewer": "site-review-Yt8HtSXkdvqyq0cnviU6MtotSUPi7S4FD_pSRVrIfMY",
+        "source_sha256": "d7b63a4e49f5c97ac0c8812b8246e078466fd59ef62e44efbc44bca0a09134d5",
+        "target_digest": "8c44cdd259e5824cb9973b69d1b5591ee6ddd7d2eb620de765f04a0fe6fda4b0"
+      },
+      "source": {
+        "authors": [
+          "Samuel Korsky"
+        ],
+        "locator": "Conjecture 5.1 (Taylor-cancellation form), page 8",
+        "path": "README.md",
+        "prior_credit": "The pinned theorem result in Upstream.lean at revision f756fd7a6fd9869b09ad875b9114a42b6a8d663d is the fixed public prior solution and refutes the full frozen proposition.",
+        "revision": "4458e877be29c32d2da6e3b91a921382c4051e64",
+        "sha256": "d7b63a4e49f5c97ac0c8812b8246e078466fd59ef62e44efbc44bca0a09134d5"
+      },
+      "state": "ready",
+      "target_digest": "8c44cdd259e5824cb9973b69d1b5591ee6ddd7d2eb620de765f04a0fe6fda4b0"
     }
   }
 }
